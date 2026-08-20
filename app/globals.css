@@ -1,0 +1,120 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --color-primary: 23 107 135;
+  --color-secondary: 42 157 143;
+  --color-navy: 18 48 71;
+  --color-bg: 247 250 252;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  background-color: #F7FAFC;
+  color: #16313F;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* Custom focus styles */
+*:focus-visible {
+  outline: 2px solid #176B87;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #DCE7EC;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BAD1DA;
+}
+
+/* Selection */
+::selection {
+  background-color: rgba(23, 107, 135, 0.18);
+  color: #123047;
+}
+
+/* Utility classes */
+.text-balance {
+  text-wrap: balance;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid #DCE7EC;
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #176B87 0%, #2A9D8F 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.scientific-grid {
+  background-image:
+    linear-gradient(rgba(176, 209, 218, 0.2) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(176, 209, 218, 0.2) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.diagram-grid {
+  background-image: radial-gradient(#DCE7EC 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer {
+  background: linear-gradient(90deg, #EAF6FA 0%, #F5FBFD 50%, #EAF6FA 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.8s ease-in-out infinite;
+}
+
+.particle-line {
+  stroke-dasharray: 6 8;
+  animation: dash 4s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.dot-flow {
+  animation: dotFlow 3s ease-in-out infinite;
+}
+
+@keyframes dotFlow {
+  0%, 100% { transform: translate(0, 0); opacity: 0; }
+  50% { transform: translate(60px, 0); opacity: 1; }
+}
